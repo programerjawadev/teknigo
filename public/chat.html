@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat Komunikasi</title>
+  <link rel="stylesheet" href="../src/output.css">
+</head>
+<body class="bg-gray-50">
+  <div class="max-w-md mx-auto bg-white min-h-screen flex flex-col" id="chatApp">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-blue-600 to-blue-500 text-white p-4 flex items-center justify-between sticky top-0 z-50">
+      <div class="flex items-center gap-3">
+        <button class="p-2 hover:bg-white/20 rounded-full">
+          ←
+        </button>
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center font-bold">
+              AS
+            </div>
+            <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-400 rounded-full border-2 border-white"></div>
+          </div>
+          <div>
+            <h2 class="font-semibold text-sm">Ahmad Suryanto</h2>
+            <p class="text-xs opacity-90">Teknisi AC • Online</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Info Banner -->
+    <div class="bg-blue-50 border-b border-blue-100 p-3">
+      <div class="flex items-center gap-2 text-sm text-blue-700">
+        <span>⚠️</span>
+        <span class="font-medium">Order #SRV-2024-001</span>
+        <span class="text-blue-500">•</span>
+        <span>Servis AC Split</span>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-blue-600 mt-1">
+        <span>📍</span>
+        <span>Jl. Raya Waru No. 123, Sidoarjo</span>
+      </div>
+    </div>
+
+    <!-- Chat Area -->
+    <div class="flex-1 overflow-y-auto p-4 space-y-4" id="chatArea"></div>
+
+    <!-- Input Area -->
+    <div class="bg-white border-t border-gray-200 p-4">
+      <div class="flex items-end gap-2">
+        <div class="flex-1 bg-gray-100 rounded-2xl p-2">
+          <input
+            id="messageInput"
+            type="text"
+            placeholder="Ketik pesan..."
+            class="w-full bg-transparent focus:outline-none text-sm px-2"
+          />
+        </div>
+        <button
+          id="sendButton"
+          class="bg-gradient-to-r from-blue-500 to-blue-500 text-white p-3 rounded-full hover:from-blue-600 hover:to-blue-600"
+        >
+          📨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/chat.js"></script>
+</body>
+</html>

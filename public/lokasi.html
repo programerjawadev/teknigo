@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeknIGO - Pilih Lokasi</title>
+  <link rel="stylesheet" href="../src/output.css">
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+  <div class="max-w-sm mx-auto bg-white min-h-screen relative">
+    <!-- Header -->
+    <div class="bg-blue-700 text-white flex items-center gap-3 px-4 py-4">
+      <button class="text-white text-lg p-2 rounded-full hover:bg-white/10">&#8592;</button>
+      <h1 class="text-lg font-semibold">Pilih Lokasi</h1>
+    </div>
+
+    <!-- Map -->
+    <div class="relative h-64 bg-gradient-to-br from-blue-400 to-blue-700 flex items-center justify-center text-white text-center">
+      <div class="opacity-80">
+        🗌<br><small>Google Maps akan dimuat di sini</small>
+      </div>
+      <button onclick="getCurrentLocation()" class="animate-pulseScale absolute bottom-4 right-4 w-12 h-12 bg-white text-blue-700 rounded-full shadow-lg flex items-center justify-center text-xl hover:scale-110 transition">📍</button>
+    </div>
+
+    <div class="p-4">
+      <!-- Status -->
+      <div id="locationStatus" class="hidden mb-4 p-3 rounded-md border items-center gap-2 bg-green-100 border-green-500 text-green-700">
+        <span class="status-icon">✅</span>
+        <span class="status-text">Lokasi berhasil ditemukan</span>
+      </div>
+
+      <!-- Metode Lokasi -->
+      <div class="mb-6">
+        <h2 class="text-sm font-semibold mb-3">Pilih Metode Lokasi</h2>
+
+        <div class="space-y-3">
+          <div onclick="selectMethod('gps')" class="method-btn active flex items-center gap-3 p-4 rounded-xl border-2 border-blue-100 cursor-pointer bg-blue-50">
+            <div>📍</div>
+            <div>
+              <div class="font-semibold text-sm">Gunakan GPS</div>
+              <div class="text-xs text-gray-600">Deteksi otomatis lokasi saat ini</div>
+            </div>
+          </div>
+          <div onclick="selectMethod('manual')" class="method-btn flex items-center gap-3 p-4 rounded-xl border-2 border-blue-100 cursor-pointer">
+            <div>✏️</div>
+            <div>
+              <div class="font-semibold text-sm">Input Manual</div>
+              <div class="text-xs text-gray-600">Tulis alamat secara manual</div>
+            </div>
+          </div>
+          <div onclick="selectMethod('saved')" class="method-btn flex items-center gap-3 p-4 rounded-xl border-2 border-blue-100 cursor-pointer">
+            <div>🏠</div>
+            <div>
+              <div class="font-semibold text-sm">Alamat Tersimpan</div>
+              <div class="text-xs text-gray-600">Pilih dari daftar alamat favorit</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Manual -->
+      <div id="manualInput" class="hidden space-y-4 mb-6">
+        <div>
+          <label class="block text-sm font-medium mb-1">Alamat Lengkap</label>
+          <input type="text" class="w-full border-2 border-blue-100 rounded-lg p-3 text-sm" placeholder="Jl. Contoh No. 123, RT/RW 01/02" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Kelurahan/Desa</label>
+          <input type="text" class="w-full border-2 border-blue-100 rounded-lg p-3 text-sm" placeholder="Kelurahan Contoh" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Kecamatan</label>
+          <input type="text" class="w-full border-2 border-blue-100 rounded-lg p-3 text-sm" placeholder="Kecamatan Contoh" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Kota/Kabupaten</label>
+          <input type="text" class="w-full border-2 border-blue-100 rounded-lg p-3 text-sm" placeholder="Surabaya" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Kode Pos</label>
+          <input type="text" class="w-full border-2 border-blue-100 rounded-lg p-3 text-sm" placeholder="60123" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Patokan (Opsional)</label>
+          <input type="text" class="w-full border-2 border-blue-100 rounded-lg p-3 text-sm" placeholder="Dekat Indomaret..." />
+        </div>
+      </div>
+
+      <!-- Alamat Tersimpan -->
+      <div id="savedAddresses" class="space-y-3 mb-6">
+        <div class="text-sm font-semibold mb-2">Alamat Tersimpan</div>
+
+        <div onclick="selectAddress(this)" class="address-item selected flex items-center gap-3 p-4 rounded-xl border border-blue-100 bg-blue-50 cursor-pointer">
+          <div class="bg-blue-100 text-blue-700 w-10 h-10 rounded flex items-center justify-center">🏠</div>
+          <div class="flex-1">
+            <div class="font-semibold text-sm">Rumah</div>
+            <div class="text-xs text-gray-600 leading-tight">Jl. Mawar No. 15, Sukolilo, Surabaya<br/>RT 03/RW 02, Jawa Timur 60111</div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="editAddress(event)" class="text-gray-500 hover:text-blue-600">✏️</button>
+            <button onclick="deleteAddress(event)" class="text-gray-500 hover:text-blue-600">🗑️</button>
+          </div>
+        </div>
+
+        <!-- Tambah Alamat Baru -->
+        <button class="w-full p-4 border-2 border-dashed border-blue-500 text-blue-600 rounded-xl flex items-center justify-center gap-2">
+          ➕ Tambah Alamat Baru
+        </button>
+      </div>
+
+      <button onclick="confirmLocation()" class="w-full bg-blue-700 text-white font-semibold py-4 rounded-xl hover:bg-blue-800 transition mb-4">
+        Konfirmasi Lokasi
+      </button>
+    </div>
+  </div>
+
+  
+
+  <script src="../src/js/lokasi.js"></script>
+</body>
+</html>

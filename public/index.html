@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loading Page</title>
+    <link href="../src/output.css" rel="stylesheet" />
+  </head>
+  <body
+    class="bg-linear-to-tl from-cyan-500 to-blue-500 w-full h-screen flex flex-col justify-center items-center"
+  >
+    <!-- Logo -->
+    <div class="mb-8">
+      <img src="../src/img/logo.png" alt="logo" class="w-32 mx-auto" />
+    </div>
+    <!-- Spinner -->
+    <div class="flex space-x-4">
+      <div class="flex flex-row gap-2">
+        <div class="w-4 h-4 rounded-full bg-yellow-400 animate-bounce"></div>
+        <div
+          class="w-4 h-4 rounded-full bg-yellow-400 animate-bounce [animation-delay:-.3s]"
+        ></div>
+        <div
+          class="w-4 h-4 rounded-full bg-yellow-400 animate-bounce [animation-delay:-.5s]"
+        ></div>
+        <div
+          class="w-4 h-4 rounded-full bg-yellow-400 animate-bounce [animation-delay:-.5s]"
+        ></div>
+        <div
+          class="w-4 h-4 rounded-full bg-yellow-400 animate-bounce [animation-delay:-.5s]"
+        ></div>
+      </div>
+    </div>
+  </body>
+</html>

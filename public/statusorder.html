@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Status Order - ServisTech</title>
+  <link rel="stylesheet" href="../src/output.css">
+</head>
+<body class="bg-gradient-to-br from-blue-500 to-blue-400 min-h-screen text-gray-800">
+  <div class="max-w-md mx-auto bg-white min-h-screen relative overflow-hidden">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-blue-500 to-blue-400 text-white p-4 text-center relative">
+      <button onclick="goBack()" class="absolute left-4 top-1/2 -translate-y-1/2 px-3 py-1 bg-white/20 rounded-md text-white">&larr;</button>
+      <div class="text-sm opacity-90">Order #ST240707001</div>
+      <div class="text-lg font-semibold">Servis AC</div>
+    </div>
+
+    <div class="p-4 pb-28">
+      <!-- Status Card -->
+      <div class="bg-gradient-to-r from-blue-400 to-cyan-400 text-white rounded-xl p-4 mb-4 shadow-lg text-center">
+        <div class="text-base font-semibold flex justify-center items-center gap-2">
+          <span class="w-2 h-2 bg-white rounded-full animate-ping"></span>
+          Teknisi Menuju Lokasi
+        </div>
+        <div class="text-sm opacity-90">Estimasi tiba: 15 menit lagi</div>
+      </div>
+
+      <!-- Progress -->
+      <div class="bg-white rounded-xl p-4 mb-4 shadow">
+        <h2 class="font-semibold text-base mb-4">Progress Pesanan</h2>
+        <div class="space-y-6">
+          <!-- Step 1 -->
+          <div class="flex gap-4 items-start relative">
+            <div class="w-10 h-10 rounded-full bg-blue-400 text-white flex items-center justify-center font-bold">&#10003;</div>
+            <div class="flex-1">
+              <p class="font-semibold">Pesanan Dikonfirmasi</p>
+              <p class="text-sm text-gray-500">09:15 - Teknisi menerima pesanan</p>
+            </div>
+            <div class="absolute top-10 left-5 w-0.5 h-6 bg-blue-400"></div>
+          </div>
+          <!-- Step 2 -->
+          <div class="flex gap-4 items-start relative">
+            <div class="w-10 h-10 rounded-full bg-blue-400 text-white flex items-center justify-center font-bold">&#10003;</div>
+            <div class="flex-1">
+              <p class="font-semibold">Persiapan Teknisi</p>
+              <p class="text-sm text-gray-500">09:30 - Menyiapkan peralatan</p>
+            </div>
+            <div class="absolute top-10 left-5 w-0.5 h-6 bg-blue-400"></div>
+          </div>
+          <!-- Step 3 -->
+          <div class="flex gap-4 items-start relative">
+            <div class="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center animate-pulse">🚗</div>
+            <div class="flex-1">
+              <p class="font-semibold">Menuju Lokasi</p>
+              <p class="text-sm text-gray-500">10:00 - Dalam perjalanan</p>
+            </div>
+            <div class="absolute top-10 left-5 w-0.5 h-6 bg-gray-200"></div>
+          </div>
+          <!-- Step 4 -->
+          <div class="flex gap-4 items-start relative">
+            <div class="w-10 h-10 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center">🔧</div>
+            <div class="flex-1">
+              <p class="font-semibold">Dalam Pengerjaan</p>
+              <p class="text-sm text-gray-500">Menunggu teknisi tiba</p>
+            </div>
+            <div class="absolute top-10 left-5 w-0.5 h-6 bg-gray-200"></div>
+          </div>
+          <!-- Step 5 -->
+          <div class="flex gap-4 items-start">
+            <div class="w-10 h-10 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center">&#10003;</div>
+            <div class="flex-1">
+              <p class="font-semibold">Selesai</p>
+              <p class="text-sm text-gray-500">Menunggu pengerjaan selesai</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technician Card -->
+      <div class="bg-white rounded-xl p-4 mb-4 shadow">
+        <div class="flex items-center mb-4">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-blue-500 flex items-center justify-center text-white font-bold mr-3">BS</div>
+          <div>
+            <p class="font-semibold text-sm">Budi Santoso</p>
+            <p class="text-xs text-gray-500">Spesialis AC & Pendingin</p>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="callTechnician()" class="flex-1 bg-blue-400 text-white py-2 rounded-lg">📞 Telepon</button>
+          <button onclick="openChat()" class="flex-1 bg-blue-500 text-white py-2 rounded-lg">💬 Chat</button>
+          <button onclick="trackLocation()" class="flex-1 border text-gray-700 py-2 rounded-lg">📍 Lokasi</button>
+        </div>
+      </div>
+
+      <!-- Order Details -->
+      <div class="bg-white rounded-xl p-4 shadow">
+        <div class="flex justify-between border-b py-2 text-sm">
+          <span class="text-gray-500">Layanan</span>
+          <span class="font-semibold">Servis AC</span>
+        </div>
+        <div class="flex justify-between border-b py-2 text-sm">
+          <span class="text-gray-500">Tanggal & Waktu</span>
+          <span class="font-semibold">7 Juli 2025, 10:00</span>
+        </div>
+        <div class="flex justify-between border-b py-2 text-sm">
+          <span class="text-gray-500">Alamat</span>
+          <span class="font-semibold">Jl. Sudirman 123, Sidoarjo</span>
+        </div>
+        <div class="flex justify-between border-b py-2 text-sm">
+          <span class="text-gray-500">Estimasi Biaya</span>
+          <span class="font-semibold">Rp 150.000 - 200.000</span>
+        </div>
+        <div class="flex justify-between py-2 text-sm">
+          <span class="text-gray-500">Metode Bayar</span>
+          <span class="font-semibold">Tunai</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Button -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50">
+      <button onclick="cancelOrder()" class="bg-gradient-to-r from-blue-500 to-blue-500 text-white px-6 py-3 rounded-full shadow-lg hover:scale-105 transition">Batalkan Pesanan</button>
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      alert('Kembali ke halaman sebelumnya');
+    }
+    function callTechnician() {
+      alert('Menghubungi teknisi: +62 812-3456-7890');
+    }
+    function openChat() {
+      alert('Membuka chat dengan teknisi');
+    }
+    function trackLocation() {
+      alert('Membuka maps untuk tracking lokasi teknisi');
+    }
+    function cancelOrder() {
+      if (confirm('Apakah Anda yakin ingin membatalkan pesanan ini?')) {
+        alert('Pesanan dibatalkan');
+      }
+    }
+  </script>
+</body>
+</html>

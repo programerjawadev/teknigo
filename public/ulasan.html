@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ulasan & Rating - ServisTech</title>
+    <link rel="stylesheet" href="../src/output.css">
+</head>
+<body class="bg-gradient-to-br from-blue-600 to-blue-500 min-h-screen text-gray-800 font-sans">
+    <div class="max-w-md mx-auto bg-white min-h-screen relative overflow-hidden">
+        <div class="bg-gradient-to-br from-blue-600 to-blue-500 text-white p-5 text-center relative">
+            <button onclick="goBack()" class="absolute left-5 top-1/2 -translate-y-1/2 bg-white/20 text-white px-3 py-1.5 rounded-lg text-base">&larr;</button>
+            <div class="text-lg font-semibold">Ulasan & Rating</div>
+            <div class="text-sm opacity-90 mt-1">Bagikan pengalaman Anda</div>
+        </div>
+
+        <div class="p-5 pb-32">
+            <!-- Completion Banner -->
+            <div class="bg-gradient-to-r from-blue-400 to-cyan-400 text-white rounded-xl p-5 text-center shadow-lg mb-5">
+                <div class="text-4xl mb-2">✅</div>
+                <div class="font-semibold">Servis Berhasil Diselesaikan!</div>
+                <div class="text-sm opacity-90">Terima kasih telah menggunakan ServisTech</div>
+            </div>
+
+            <!-- Service Summary -->
+            <div class="bg-white rounded-xl p-5 border border-gray-100 shadow mb-5">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-gradient-to-r from-blue-400 to-cyan-400 text-white rounded-lg flex items-center justify-center mr-4">❄️</div>
+                    <div>
+                        <h3 class="text-sm font-semibold">Servis AC</h3>
+                        <p class="text-xs text-gray-500">7 Juli 2025, 10:00 WIB</p>
+                    </div>
+                </div>
+                <div class="flex items-center bg-gray-100 rounded-lg p-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-600 to-blue-500 flex items-center justify-center text-white font-bold mr-4">BS</div>
+                    <div>
+                        <h4 class="text-sm font-semibold">Budi Santoso</h4>
+                        <p class="text-xs text-gray-500">Spesialis AC & Pendingin</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rating Section -->
+            <div class="bg-white rounded-xl p-6 text-center shadow mb-5">
+                <div class="text-lg font-semibold mb-1">Berikan Rating Keseluruhan</div>
+                <div class="text-sm text-gray-500 mb-4">Seberapa puas Anda dengan layanan kami?</div>
+                <div id="mainRating" class="flex justify-center gap-2 mb-3">
+                    <span class="text-4xl text-gray-300 hover:scale-110 transition cursor-pointer star" data-rating="1">★</span>
+                    <span class="text-4xl text-gray-300 hover:scale-110 transition cursor-pointer star" data-rating="2">★</span>
+                    <span class="text-4xl text-gray-300 hover:scale-110 transition cursor-pointer star" data-rating="3">★</span>
+                    <span class="text-4xl text-gray-300 hover:scale-110 transition cursor-pointer star" data-rating="4">★</span>
+                    <span class="text-4xl text-gray-300 hover:scale-110 transition cursor-pointer star" data-rating="5">★</span>
+                </div>
+                <div id="ratingText" class="text-base font-semibold text-gray-700">Pilih rating Anda</div>
+                <div class="flex justify-between text-[10px] text-gray-400 mt-2 px-4">
+                    <span>Buruk</span><span>Kurang</span><span>Cukup</span><span>Baik</span><span>Sangat Baik</span>
+                </div>
+            </div>
+
+            <!-- Comment Section -->
+            <div class="bg-white rounded-xl p-5 shadow mb-5">
+                <div class="text-sm font-semibold mb-3">Tulis Ulasan (Opsional)</div>
+                <textarea id="commentText" maxlength="500" class="w-full border border-gray-200 rounded-lg p-3 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-blue-300" placeholder="Ceritakan pengalaman Anda..."></textarea>
+                <div class="text-right text-xs text-gray-500 mt-1"><span id="charCount">0</span>/500 karakter</div>
+                <div class="flex flex-wrap gap-2 mt-3">
+                    <span class="px-3 py-1 text-xs border border-blue-400 text-blue-400 rounded-full cursor-pointer hover:bg-blue-400 hover:text-white transition quick-comment">Pelayanan sangat baik!</span>
+                    <span class="px-3 py-1 text-xs border border-blue-400 text-blue-400 rounded-full cursor-pointer hover:bg-blue-400 hover:text-white transition quick-comment">Teknisi profesional</span>
+                    <span class="px-3 py-1 text-xs border border-blue-400 text-blue-400 rounded-full cursor-pointer hover:bg-blue-400 hover:text-white transition quick-comment">Cepat dan efisien</span>
+                    <span class="px-3 py-1 text-xs border border-blue-400 text-blue-400 rounded-full cursor-pointer hover:bg-blue-400 hover:text-white transition quick-comment">Harga terjangkau</span>
+                    <span class="px-3 py-1 text-xs border border-blue-400 text-blue-400 rounded-full cursor-pointer hover:bg-blue-400 hover:text-white transition quick-comment">Akan merekomendasikan</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Actions -->
+        <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white px-5 py-4 shadow-lg rounded-t-2xl">
+            <button id="submitBtn" onclick="submitReview()" disabled class="w-full bg-gradient-to-r from-blue-400 to-cyan-400 text-white py-3 rounded-lg font-semibold text-base shadow-md transition hover:-translate-y-0.5 disabled:bg-gray-300 disabled:cursor-not-allowed">Kirim Ulasan</button>
+            <button onclick="skipReview()" class="w-full text-sm text-gray-500 mt-2 underline">Lewati untuk sekarang</button>
+        </div>
+    </div>
+
+    <script src="js/ulasan.js"></script>
+</body>
+</html>

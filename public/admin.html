@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Servis Teknisi</title>
+    <link rel="stylesheet" href="../src/output.css">
+</head>
+<body class="bg-gray-100 font-sans text-gray-800">
+<div class="flex h-screen">
+    <!-- Sidebar -->
+    <div class="w-64 bg-gradient-to-b from-gray-800 to-gray-700 text-white p-5 shadow-lg flex flex-col">
+        <div class="text-center border-b border-gray-600 pb-5 mb-6">
+            <h2 class="text-2xl text-blue-400 font-bold">ServisTech</h2>
+            <span class="text-xs text-gray-400">Admin Panel</span>
+        </div>
+        <nav class="flex-1">
+            <ul class="space-y-2">
+                <li>
+                    <a href="#" class="flex items-center p-3 rounded hover:bg-gray-600 bg-gray-700">
+                        <span class="mr-3">📊</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center p-3 rounded hover:bg-gray-600">
+                        <span class="mr-3">👥</span> Kelola Teknisi
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center p-3 rounded hover:bg-gray-600">
+                        <span class="mr-3">📋</span> Data Pemesanan
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center p-3 rounded hover:bg-gray-600">
+                        <span class="mr-3">👤</span> Manajemen Pengguna
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center p-3 rounded hover:bg-gray-600">
+                        <span class="mr-3">⭐</span> Ulasan & Rating
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center p-3 rounded hover:bg-gray-600">
+                        <span class="mr-3">💰</span> Laporan Keuangan
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center p-3 rounded hover:bg-gray-600">
+                        <span class="mr-3">🔧</span> Kategori Servis
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center p-3 rounded hover:bg-gray-600">
+                        <span class="mr-3">📱</span> Aplikasi Mobile
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="flex items-center p-3 rounded hover:bg-gray-600">
+                        <span class="mr-3">⚙️</span> Pengaturan
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col">
+        <!-- Header -->
+        <div class="bg-white p-5 shadow flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-800">Dashboard Admin</h1>
+            <div class="flex items-center space-x-5">
+                <div class="flex items-center bg-gray-100 border border-gray-300 rounded-full px-3 py-2">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Cari data..." class="bg-transparent outline-none ml-2 w-48">
+                </div>
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold">
+                        A
+                    </div>
+                    <span>Admin</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-8">
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow flex items-center space-x-4 hover:-translate-y-1 transform transition">
+                    <div class="w-16 h-16 rounded-full bg-blue-500 text-white flex items-center justify-center text-2xl">
+                        👥
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800">152</h3>
+                        <p class="text-gray-500 text-sm">Total Teknisi</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow flex items-center space-x-4 hover:-translate-y-1 transform transition">
+                    <div class="w-16 h-16 rounded-full bg-green-500 text-white flex items-center justify-center text-2xl">
+                        📋
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800">2,384</h3>
+                        <p class="text-gray-500 text-sm">Pemesanan Bulan Ini</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow flex items-center space-x-4 hover:-translate-y-1 transform transition">
+                    <div class="w-16 h-16 rounded-full bg-yellow-500 text-white flex items-center justify-center text-2xl">
+                        👤
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800">8,972</h3>
+                        <p class="text-gray-500 text-sm">Total Pengguna</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow flex items-center space-x-4 hover:-translate-y-1 transform transition">
+                    <div class="w-16 h-16 rounded-full bg-red-500 text-white flex items-center justify-center text-2xl">
+                        💰
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800">Rp 45,6M</h3>
+                        <p class="text-gray-500 text-sm">Pendapatan Bulan Ini</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart + Table bisa lanjut ditambahkan -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4">Grafik Pemesanan Bulanan</h3>
+                    <div class="h-64 flex items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-lg">
+                        📈 Grafik Pemesanan Per Bulan
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4">Kategori Servis Terpopuler</h3>
+                    <div class="h-64 flex items-center justify-center bg-gradient-to-br from-green-400 to-blue-500 text-white rounded-lg">
+                        📊 Pie Chart Kategori
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Table bisa kamu lanjutkan pakai table tailwind -->
+        </div>
+    </div>
+</div>
+</body>
+</html>

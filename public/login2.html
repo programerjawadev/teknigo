@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+  <link href="../src/output.css" rel="stylesheet" />
+</head>
+<body class="h-dvh flex items-center justify-center bg-gray-100">
+
+  <div class="bg-white px-6 py-8 rounded-lg shadow-lg max-w-sm w-full text-center">
+    
+    <!-- Logo dan heading -->
+    <img src="../src/img/logo.png" alt="Logo" class="w-24 h-24 mx-auto mb-4" />
+    <h1 class="text-2xl font-bold mb-1">Welcome back !</h1>
+    <p class="text-gray-500 text-sm mb-6">Login to your account</p>
+
+    <!-- Form -->
+    <form action="#" class="space-y-2
+    ">
+      
+      <!-- Username -->
+      <div class="flex items-center bg-white shadow rounded-full px-2 py-2">
+        <div class="w-14 h-11 bg-white rounded-full shadow flex items-center justify-center">
+          <!-- User Icon -->
+          <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2"
+               viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M5.121 17.804A9.004 9.004 0 0112 15c2.485 0 4.735.995 6.364 2.636M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <input type="text" placeholder="username"
+               class="ml-3 bg-transparent outline-none text-sm w-full" />
+      </div>
+
+      <!-- Email -->
+      <div class="flex items-center bg-white shadow rounded-full px-2 py-2">
+        <div class="w-14 h-11 bg-white rounded-full shadow flex items-center justify-center">
+          <!-- Lock Icon -->
+           <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2"
+               viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <input type="email" placeholder="email"
+               class="ml-3 bg-transparent outline-none text-sm w-full" />
+      </div>
+
+    <!-- Password -->
+      <div class="flex items-center bg-white shadow rounded-full px-2 py-2">
+        <div class="w-14 h-11 bg-white rounded-full shadow flex items-center justify-center">
+          <!-- Lock Icon -->
+          <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" stroke-width="2"
+               viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 11c.552 0 1 .448 1 1v2h-2v-2c0-.552.448-1 1-1zm6 0V9a6 6 0 10-12 0v2H4v10h16V11h-2zm-2 0H8V9a4 4 0 118 0v2z" />
+          </svg>
+        </div>
+        <input type="password" placeholder="password"
+               class="ml-3 bg-transparent outline-none text-sm w-full" />
+      </div>
+
+      <!-- Sign in Button -->
+      <button type="submit"
+              class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-full font-semibold cursor-pointer">
+        Sign in
+      </button>
+    </form>
+
+    <!-- OR Divider -->
+    <div class="flex items-center my-5">
+      <hr class="flex-grow border-gray-300" />
+      <span class="mx-2 text-sm text-gray-500">Or sign in with</span>
+      <hr class="flex-grow border-gray-300" />
+    </div>
+
+    <!-- Social Media Icons -->
+    <div class="flex justify-center space-x-7 space-y-3">
+      <img src="../src/img/google.png" alt="Google" class="w-10 h-10 shadow-lg rounded-lg p-1 cursor-pointer" />
+      <img src="../src/img/facebok.png" alt="Facebook" class="w-10 h-10 shadow-lg rounded-lg p-1 cursor-pointer" />
+      <img src="../src/img//ig.png" alt="Instagram" class="w-10 h-10 shadow-lg rounded-lg p-1 cursor-pointer" />
+    </div>
+  </div>
+</body>
+</html>

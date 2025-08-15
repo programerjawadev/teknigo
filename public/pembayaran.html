@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembayaran - ServisTech</title>
+  <link rel="stylesheet" href="../src/output.css">
+  <script src="../src/js/pembayaran.js"></script>
+</head>
+<body class="min-h-screen font-sans">
+  <div class="max-w-md mx-auto bg-white min-h-screen relative">
+    <div class="bg-blue-500 text-white p-4 text-center relative">
+      <button class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/20 px-3 py-1 rounded text-sm" onclick="goBack()">&larr;</button>
+      <h1 class="text-lg font-semibold">Pembayaran</h1>
+    </div>
+
+    <div class="p-4 pb-40">
+      <div class="bg-white rounded-xl p-4 shadow mb-4 border">
+        <div class="flex items-center mb-4">
+          <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-sky-400 rounded-lg flex items-center justify-center text-white text-xl mr-4">❄️</div>
+          <div>
+            <h2 class="font-semibold">Servis AC</h2>
+            <p class="text-sm text-gray-500">7 Juli 2025, 10:00 WIB</p>
+          </div>
+        </div>
+        <div class="border-t pt-3">
+          <div class="flex justify-between text-sm mb-2">
+            <span class="text-gray-600">Biaya Servis</span><span>Rp 150.000</span>
+          </div>
+          <div class="flex justify-between text-sm mb-2">
+            <span class="text-gray-600">Biaya Tambahan</span><span>Rp 25.000</span>
+          </div>
+          <div class="flex justify-between text-sm mb-2">
+            <span class="text-gray-600">Biaya Admin</span><span>Rp 5.000</span>
+          </div>
+          <div class="flex justify-between font-bold pt-2 border-t">
+            <span>Total</span><span class="text-blue-500">Rp 180.000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-4 shadow mb-4">
+        <h3 class="font-semibold mb-3">Kode Promo</h3>
+        <div class="flex gap-2 mb-2">
+          <input id="promoCode" type="text" placeholder="Masukkan kode promo" class="flex-1 border rounded px-3 py-2 text-sm" />
+          <button onclick="applyPromo()" class="bg-gradient-to-br from-blue-500 to-blue-400 text-white px-4 py-2 rounded text-sm">Terapkan</button>
+        </div>
+        <div class="flex gap-2 flex-wrap text-sm">
+          <span class="border border-blue-400 text-blue-500 px-3 py-1 rounded-full cursor-pointer" onclick="selectPromo('SERVIS10')">SERVIS10</span>
+          <span class="border border-blue-400 text-blue-500 px-3 py-1 rounded-full cursor-pointer" onclick="selectPromo('NEWUSER')">NEWUSER</span>
+          <span class="border border-blue-400 text-blue-500 px-3 py-1 rounded-full cursor-pointer" onclick="selectPromo('WEEKEND')">WEEKEND</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl p-4 shadow mb-4">
+        <h3 class="font-semibold mb-3">Pilih Metode Pembayaran</h3>
+
+        <div class="payment-option flex items-center border-2 rounded-xl px-4 py-3 mb-2 cursor-pointer border-blue-500 bg-blue-50" onclick="selectPayment('cash')">
+          <div class="w-4 h-4 border-2 border-blue-500 rounded-full mr-3"></div>
+          <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-500 text-white rounded flex items-center justify-center mr-3">💵</div>
+          <div>
+            <h4 class="font-semibold text-sm">Tunai</h4>
+            <p class="text-xs text-gray-500">Bayar langsung ke teknisi</p>
+          </div>
+        </div>
+
+        <div class="payment-option flex items-center border-2 rounded-xl px-4 py-3 mb-2 cursor-pointer" onclick="selectPayment('transfer')">
+          <div class="w-4 h-4 border-2 border-gray-300 rounded-full mr-3"></div>
+          <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-500 text-white rounded flex items-center justify-center mr-3">🏦</div>
+          <div>
+            <h4 class="font-semibold text-sm">Transfer Bank</h4>
+            <p class="text-xs text-gray-500">BCA, Mandiri, BNI, BRI</p>
+          </div>
+        </div>
+
+        <div class="payment-option flex items-center border-2 rounded-xl px-4 py-3 mb-2 cursor-pointer" onclick="selectPayment('qris')">
+          <div class="w-4 h-4 border-2 border-gray-300 rounded-full mr-3"></div>
+          <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-500 text-white rounded flex items-center justify-center mr-3">📱</div>
+          <div>
+            <h4 class="font-semibold text-sm">QRIS</h4>
+            <p class="text-xs text-gray-500">Scan QR dengan e-wallet</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="transferDetails" class="payment-details hidden bg-white rounded-xl p-4 shadow mb-4">
+        <h3 class="font-semibold mb-2">Detail Transfer Bank</h3>
+        <div class="bg-gray-100 p-3 rounded text-sm">
+          <p class="flex justify-between"><span>Bank</span><span>BCA</span></p>
+          <p class="flex justify-between"><span>No. Rek</span><span>1234567890 <button class="ml-2 text-blue-500 text-xs" onclick="copyText('1234567890')">Salin</button></span></p>
+          <p class="flex justify-between"><span>Nama</span><span>PT ServisTech</span></p>
+          <p class="flex justify-between"><span>Jumlah</span><span>Rp 180.000</span></p>
+        </div>
+        <p class="text-sm text-gray-500 mt-2">Transfer sesuai nominal exact dan upload bukti transfer setelah pembayaran.</p>
+      </div>
+
+      <div id="qrisDetails" class="payment-details hidden bg-white rounded-xl p-4 shadow mb-4 text-center">
+        <h3 class="font-semibold mb-2">Scan QR Code</h3>
+        <div class="w-48 h-48 bg-gray-200 rounded mx-auto flex items-center justify-center text-3xl text-gray-500 mb-2">📱</div>
+        <p class="text-sm text-gray-500 mb-2">Scan QR Code dengan aplikasi e-wallet favorit Anda</p>
+        <div class="bg-gray-100 rounded px-3 py-2 font-mono font-semibold">ID: ST240707001</div>
+      </div>
+    </div>
+
+    <div class="fixed bottom-0 left-1/2 transform -translate-x-1/2 w-full max-w-md bg-white px-4 py-4 rounded-t-2xl shadow">
+      <div class="flex justify-between items-center mb-3">
+        <span>Total Pembayaran</span>
+        <span class="font-bold text-lg text-blue-600" id="totalAmount">Rp 180.000</span>
+      </div>
+      <button class="w-full bg-gradient-to-br from-blue-400 to-cyan-400 text-white py-3 rounded-lg font-semibold" onclick="processPayment()">Bayar Sekarang</button>
+      <p class="text-center text-xs text-gray-500 mt-2">🔒 Pembayaran Aman & Terpercaya</p>
+    </div>
+  </div>
+</body>
+</html>
